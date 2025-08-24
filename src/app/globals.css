@@ -1,8 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@plugin "tailwindcss-debug-screens" {
+  classname: "debug-screens";
+  position: "bottom, left";
+  prefix: "screen: ";
+}
 
+/* Hide native scrollbar completely */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@custom-variant dark (&:is(.dark *));
+@theme {
+  --font-sans: var(--font-montserrat), sans-serif;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -119,4 +136,7 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+body {
+  font-family: var(--font-montserrat), sans-serif;
 }

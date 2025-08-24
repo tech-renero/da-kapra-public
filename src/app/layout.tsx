@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
+import "./custom.css";
 
-import Navbar from "@/components/navbar";
+//Components
+import Top_banner from "@/components/header/top_banner";
+import Navbar from "@/components/header/navbar";
+// import Test from "@/components/Custom/test";
+import CustomScrollbar from "@/components/Custom/scroll";
+
+// ✅ Import Montserrat with all weights you need
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"], // add more weights if needed
+  variable: "--font-montserrat", // so you can use it in Tailwind
+});
 
 export const metadata: Metadata = {
   title: "Da-Kapda",
@@ -16,47 +29,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
-        <header className="fixed top-0 left-0 w-full z-50">
-          <div className="banner h-[5vh] max-w-full bg-gradient-to-r from-primary to-purple-500 text-white flex items-center justify-between px-4">
-            <div className="language">
-              <select className="bg-transparent border-none text-white  ">
-                <option className="text-black" value="en">
-                  English
-                </option>
-                <option className="text-black" value="hi">
-                  Hindi
-                </option>
-                <option className="text-black" value="bn">
-                  Bengali
-                </option>
-              </select>
-            </div>
-            <span className="text-sm font-bold invisible md:visible">
-              Free Shipping on orders over ₹5000
-            </span>
-            <div className="flex items-center space-x-4 font-bold">
-              <a href="/login" className="text-white hover:underline">
-                Login
-              </a>
-              <span className="text-white">|</span>
-              <a href="/register" className="text-white hover:underline font-bold">
-                Register
-              </a>
-            </div>
-            {/* // navigation*/}
-          </div>
+    <html lang="en" className={montserrat.variable}>
+      <body className="font-sans debug-screens">
+        <header className="fixed top-0 left-0 w-[100%] z-50">
+          <Top_banner />
           <Navbar />
         </header>
-        {children}
+
+        <div className="mt-25">{children}</div>
+
         <footer>
           <div className="text-center p-4 bg-gray-200">
             <p className="text-sm text-gray-600">
-              © 2023 Da-Kapda. All rights reserved.
+              © 2025 Da-Kapda. All rights reserved.
             </p>
           </div>
         </footer>
+        <CustomScrollbar />
       </body>
     </html>
   );

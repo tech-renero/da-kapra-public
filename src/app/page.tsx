@@ -1,8 +1,28 @@
+//Components
+import Hero from "@/components/home/hero";
+import Process from "@/components/home/process";
+// import Test from "@/components/Custom/test";
+import Demo from "@/components/home/demo";
+import Pricing from "@/components/home/pricing";
+import Resources from "@/components/home/resources";
+import About from "@/components/home/about";
+import FAQ from "@/components/home/faq";
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-      <h1 className="text-4xl font-bold mb-4">Welcome to Da-Kapda</h1>
-      <p className="text-lg text-gray-700">Your one-stop solution for all things fashion!</p>
-    </div>
+    <>
+      <Hero />
+      <hr />
+      <Process />
+      <hr />
+      <Demo />
+      <hr />
+      <Pricing/>
+      <hr/>
+      <Resources/>
+      <hr/>
+      <About/>
+      <hr />
+      <FAQ/>
+    </>
   );
 }

@@ -1,0 +1,24 @@
+.outline-text {
+  color: white;
+  -webkit-text-stroke: 2px #ef543e;
+  paint-order: stroke fill;
+}
+.outline-text2 {
+  color: #ef543e;
+  -webkit-text-stroke: 2px #ffffff;
+  paint-order: stroke fill;
+}
+
+/* Start hidden */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s ease-out;
+}
+
+/* Show when in viewport */
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
