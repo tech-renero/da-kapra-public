@@ -10,19 +10,23 @@ import FAQ from "@/components/home/faq";
 export default function Home() {
   return (
     <>
-      <Hero />
-      <hr />
-      <Process />
-      <hr />
-      <Demo />
-      <hr />
-      <Pricing/>
-      <hr/>
-      <Resources/>
-      <hr/>
-      <About/>
-      <hr />
-      <FAQ/>
+      <div>
+        <div className="z-20">
+          <Hero />
+          <hr />
+          <Process />
+          <hr />
+          <Demo />
+          <hr />
+          <Pricing />
+          <hr />
+          <Resources />
+          <hr />
+          <About />
+          <hr />
+          <FAQ />
+        </div>
+      </div>
     </>
   );
 }
